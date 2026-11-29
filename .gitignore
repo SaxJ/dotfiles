@@ -31,6 +31,24 @@ emacs/.emacs.d/ellama-sessions/
 bash/.local/bin/hurl*
 bash/.local/bin/qlot
 bash/.local/bin/claude
+bash/.local/bin/cs
+bash/.local/bin/daily-work-summary
+bash/.local/bin/duckdb
+bash/.local/bin/fut
+bash/.local/bin/goose
+bash/.local/bin/gortex
+bash/.local/bin/hc
+bash/.local/bin/herdr
+bash/.local/bin/herdr-annotator
+bash/.local/bin/herdr-app
+bash/.local/bin/herdr-core
+bash/.local/bin/herdr-sync-worktrees
+bash/.local/bin/orca-ide
+bash/.local/bin/orca-linux-v1.4.280.AppImage
+bash/.local/bin/pre-start-worktree
+bash/.local/bin/sidra-linux-x86_64-1.3.2.AppImage
+bash/.local/bin/uv
+bash/.local/bin/uvx
 
 # GHC
 ghcup
