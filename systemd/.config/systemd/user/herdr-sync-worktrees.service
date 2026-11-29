@@ -1,0 +1,6 @@
+[Unit]
+Description=Sync herdr workspaces with git worktrees
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/herdr-sync-worktrees

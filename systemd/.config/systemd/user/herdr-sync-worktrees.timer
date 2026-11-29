@@ -1,0 +1,9 @@
+[Unit]
+Description=Every minute: sync herdr workspaces with git worktrees
+
+[Timer]
+OnCalendar=*:*:00
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target
