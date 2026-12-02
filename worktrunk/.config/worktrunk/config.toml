@@ -1,0 +1,4 @@
+worktree-path = "{{ repo_path }}/../{{ repo }}_{{ branch | sanitize }}"
+
+[pre-start]
+deps = "pre-start-worktree {{ worktree_path }}"

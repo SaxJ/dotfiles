@@ -1,0 +1,4 @@
+#!/bin/bash
+if [ -f "$1/bun.lock" ]; then bun i; exit; fi
+if [ -f "$1/package.json" ]; then npm i; exit; fi
+if [ -f "$1/composer.json" ]; then composer i --ignore-platform-reqs; exit; fi
