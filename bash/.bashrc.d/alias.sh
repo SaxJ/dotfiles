@@ -29,6 +29,7 @@ title() {
 }
 
 function cd() {
+  [[ $- == *i* ]] || { builtin cd "$@"; return; }
   z "$1"
   if [[ -n "$ZELLIJ_SESSION_NAME" ]]; then
     zellij action rename-tab "$(basename "$(pwd)")"
