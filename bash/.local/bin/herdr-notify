@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# herdr-notify <title> <body> <terminal|""> <blocked 0|1> <action json|null>
+title=$1 body=$2 term=$3 blocked=$4 action=$5
+
+snippet() {
+  local screen
+  screen=$(hc read "$term" 2>/dev/null | tail -60) || return
+  if [ "$blocked" = 1 ]; then
+    grep -E 'Do you want|wants to|Allow |\?\s*$' <<<"$screen" | tail -1
+  else
+    awk '/^✻ /{snip=last; next} NF{last=$0} END{print snip}' <<<"$screen"
+  fi | sed -E 's/^[[:space:]⏺●•*>│-]+//; s/[[:space:]│]+$//'
+}
+
+[ -n "$term" ] && s=$(snippet) && [ -n "$s" ] && body="${body:+$body
+}$s"
+
+choice=$(notify-send -a Herdr -u "$([ "$blocked" = 1 ] && echo critical || echo normal)" \
+  -A default=Open -w -- "$title" "$body")
+
+name=$(jq -r '.name // empty' <<<"$action")
+[ "$choice" = default ] && [ -n "$name" ] && herdr-app do "$name" "$(jq -c '.args // {}' <<<"$action")"

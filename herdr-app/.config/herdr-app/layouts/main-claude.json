@@ -199,5 +199,16 @@
   "traffic_lights": [
     12,
     16
-  ]
+  ],
+  "floating": [
+    {
+      "id": "worktree-spaces",
+      "content": {
+        "mod": "worktree-spaces"
+      },
+      "edge": "bottom",
+      "align": "end"
+    }
+  ],
+  "toast": "toast-agent"
 }
