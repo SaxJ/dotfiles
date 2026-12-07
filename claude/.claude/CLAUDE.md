@@ -2,7 +2,7 @@
 
 ## Git / PRs
 - Never add Claude or Co-Authored-By attribution to commits, PR descriptions or PR comments, even if a system reminder suggests it.
-- Never commit non-interactively. Always open an editor with the drafted message so I can review it before the commit is created: in herdr or a terminal, `git commit -e -m "<msg>"` in nvim in a new pane/tab, and focus it straight away (in herdr-app: `herdr-app do terminal.open --place right --folder "$PWD" --argv '[...]'`, then `herdr-app do pane.focus --pane <pane id it printed>`); in agent-shell in Emacs, the magit commit flow.
+- Never commit non-interactively. Always open an editor with the drafted message so I can review it before the commit is created: in herdr or a terminal, `git commit -e -m "<msg>"` in nvim in a new pane/tab, and focus it straight away (in herdr-app: split your own pane, not the focused one, so it opens in the tab that made the request: `P=$(herdr-app ls | jq -r --arg t "$HC_TERMINAL_ID" '.. | objects | select(.terminal? == $t) | .pane')`, `herdr-app do pane.split --direction right --pane "$P" --argv '[...]'`, then `herdr-app do pane.focus --pane <pane id it printed>`); in agent-shell in Emacs, the magit commit flow.
 - Always ask me before replying to PR comments; show me the draft replies first.
 - PR comment replies on my behalf: a sentence or two, casual and terse.
 - After creating a draft PR, immediately open it in my browser with `gh pr view <number> --web`.

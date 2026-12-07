@@ -7,7 +7,8 @@ emacs/.emacs.d/eln-cache/
 emacs/.emacs.d/elpa/
 emacs/.emacs.d/emms/
 emacs/.emacs.d/eshell
-emacs/.emacs.d/forge-database.sqlite
+emacs/.emacs.d/forge-database*
+emacs/.emacs.d/claude-emacs-annotate/
 emacs/.emacs.d/history
 emacs/.emacs.d/ielm-history*
 emacs/.emacs.d/mason
@@ -28,6 +29,7 @@ emacs/.emacs.d/url/
 emacs/.emacs.d/ellama-sessions/
 
 # bash
+*.AppImage
 bash/.local/bin/hurl*
 bash/.local/bin/qlot
 bash/.local/bin/claude
@@ -44,9 +46,7 @@ bash/.local/bin/herdr-app
 bash/.local/bin/herdr-core
 bash/.local/bin/herdr-sync-worktrees
 bash/.local/bin/orca-ide
-bash/.local/bin/orca-linux-v1.4.280.AppImage
 bash/.local/bin/pre-start-worktree
-bash/.local/bin/sidra-linux-x86_64-1.3.2.AppImage
 bash/.local/bin/uv
 bash/.local/bin/uvx
 

@@ -65,7 +65,8 @@ The plugin launcher doesn't support herdr-app, so open a tab directly:
 ```bash
 d=<scratchpad>/stepwise; rm -f "$d/out.md" "$d/done"
 argv=$(jq -cn --arg d "$d" '["sh","-c","revdiff --untracked --description-file=\"$1/desc.md\" -o \"$1/out.md\"; touch \"$1/done\"","sh",$d]')
-herdr-app do tab.new --name "review N/M" --folder "$PWD" --argv "$argv"
+SP=$(herdr-app ls | jq -r --arg t "$HC_TERMINAL_ID" '.spaces[] | select([.tabs[].terminals[].terminal] | index($t)) | .id')  # this agent's space, not the focused one
+herdr-app do tab.new --space "$SP" --name "review N/M" --folder "$PWD" --argv "$argv"
 ```
 
 Note the `tab` id from the output, then wait in a background Bash (`run_in_background: true`):

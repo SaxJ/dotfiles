@@ -39,7 +39,8 @@ Follow the `revdiff:revdiff` skill's launcher flow (resolve launcher, then run i
 
 ```bash
 S=<scratchpad>; rm -f $S/review-out.md $S/review-out.done
-out=$(herdr-app do tab.new --name review --folder "$PWD")
+SP=$(herdr-app ls | jq -r --arg t "$HC_TERMINAL_ID" '.spaces[] | select([.tabs[].terminals[].terminal] | index($t)) | .id')  # this agent's space, not the focused one
+out=$(herdr-app do tab.new --space "$SP" --name review --folder "$PWD")
 tab=$(echo "$out" | jq -r '.tab'); term=$(echo "$out" | jq -r '.terminal')
 hc send "$term" "revdiff <ref> --annotations=$S/review-annotations.md -o $S/review-out.md --description='...'; touch $S/review-out.done; exit"
 ```

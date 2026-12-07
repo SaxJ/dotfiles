@@ -51,7 +51,8 @@ orca terminal close --terminal '<handle>' --tab >/dev/null 2>&1 || true
 
 ```bash
 rm -f '<file>.done'
-out=$(herdr-app do tab.new --name review-comments --folder "$PWD")
+SP=$(herdr-app ls | jq -r --arg t "$HC_TERMINAL_ID" '.spaces[] | select([.tabs[].terminals[].terminal] | index($t)) | .id')  # this agent's space, not the focused one
+out=$(herdr-app do tab.new --space "$SP" --name review-comments --folder "$PWD")
 tab=$(echo "$out" | jq -r '.tab')
 term=$(echo "$out" | jq -r '.terminal')
 hc send "$term" "nvim '<file>'; touch '<file>.done'; exit"
