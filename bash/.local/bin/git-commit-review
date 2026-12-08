@@ -1,6 +1,0 @@
-#!/usr/bin/env bash
-# git-commit-review [git commit args]: edit the commit message in nvim with the diff alongside
-if [ "$GIT_COMMIT_REVIEW_EDIT" = 1 ]; then
-  exec nvim -c vsplit -c 'wincmd l' -c 'call search("^# -\\+ >8")' -c 'normal! zt' -c 'wincmd h' "$@"
-fi
-GIT_COMMIT_REVIEW_EDIT=1 GIT_EDITOR="$(realpath "$0")" exec git commit -v -e "$@"
