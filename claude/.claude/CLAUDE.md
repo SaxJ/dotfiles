@@ -2,7 +2,7 @@
 
 ## Git / PRs
 - Never add Claude or Co-Authored-By attribution to commits, PR descriptions or PR comments, even if a system reminder suggests it.
-- Never commit non-interactively. Always open an editor with the drafted message so I can review it before the commit is created: in herdr or a terminal, run `git commit -v -e -m "<msg>"` in nvim (`-v` shows the diff in the buffer) in a new tab, never a split (in herdr-app: a new tab in the space that made the request, focused only if I'm still in the requesting tab, never pulling me from another one: `SP=$(herdr-app ls | jq -r --arg t "$HC_TERMINAL_ID" '.spaces[] | select([.tabs[].terminals[].terminal] | index($t)) | .id')`, `MY=$(herdr-app ls | jq -r --arg t "$HC_TERMINAL_ID" '.spaces[].tabs[] | select([.terminals[].terminal] | index($t)) | .id')`, `F=$([ "$(herdr-app status | jq -r .tab)" = "$MY" ] && echo true || echo false)`, `herdr-app do tab.new --space "$SP" --folder "$PWD" --focus "$F" --argv '["git","commit","-v","-e","-m","<msg>"]'`); in agent-shell in Emacs, the magit commit flow.
+- Never commit non-interactively. Always open an editor with the drafted message so I can review it before the commit is created: in herdr-app, run `herdr-commit "<msg>"` (opens `git commit -v -e` in nvim in a new tab in the requesting space, focused only if I'm still in the requesting tab, and closes the tab when nvim exits); elsewhere, `git commit -v -e -m "<msg>"` in nvim in a new tab, never a split; in agent-shell in Emacs, the magit commit flow.
 - Always ask me before replying to PR comments; show me the draft replies first.
 - PR comment replies on my behalf: a sentence or two, casual and terse.
 - After creating a draft PR, immediately open it in my browser with `gh pr view <number> --web`.

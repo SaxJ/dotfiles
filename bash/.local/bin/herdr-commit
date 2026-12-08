@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# herdr-commit "<msg>": run `git commit -v -e` in a new herdr tab in the caller's space, closed when nvim exits
+tab_of() { herdr-app ls | jq -r --arg t "$1" '.spaces[].tabs[] | select([.terminals[].terminal] | index($t)) | .id'; }
+space_of() { herdr-app ls | jq -r --arg t "$1" '.spaces[] | select([.tabs[].terminals[].terminal] | index($t)) | .id'; }
+
+if [ "$1" = --in-tab ]; then
+  git commit -v -e -m "$2"
+  exec herdr-app do tab.close --confirmed true --id "$(tab_of "$HC_TERMINAL_ID")"
+fi
+
+focus=$([ "$(herdr-app status | jq -r .tab)" = "$(tab_of "$HC_TERMINAL_ID")" ] && echo true || echo false)
+herdr-app do tab.new --space "$(space_of "$HC_TERMINAL_ID")" --folder "$PWD" --focus "$focus" \
+  --argv "$(jq -cn --arg self "$(realpath "$0")" --arg msg "$1" '[$self, "--in-tab", $msg]')"
